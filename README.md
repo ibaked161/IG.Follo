@@ -1,2 +1,2 @@
 # IG.Follo
-IG.Follo is just a test 
+IG.Follo is just a test created with Claude
