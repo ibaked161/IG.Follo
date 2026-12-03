@@ -93,7 +93,8 @@ textarea{width:100%;background:var(--sec);color:var(--fg);border:1px solid var(-
 .leg{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--bd);font-size:14px;color:var(--mfg)}.leg i{width:7px;height:7px;border-radius:50%;flex:none}.leg b{margin-left:auto;color:var(--fg);font-weight:600;font-size:16px}
 .lc{display:block;width:100%;height:auto;margin-top:6px}.dn{display:block;margin:10px auto 14px;width:170px;height:170px}
 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.hd select{height:36px;font-size:16px}
-@keyframes slr{from{opacity:.4;transform:translateX(28px)}to{opacity:1;transform:none}}@keyframes sll{from{opacity:.4;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes slr{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}@keyframes sll{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}@keyframes fde{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#nav button,.seg button{transition:color .2s,background .2s}#nav button .i{transition:transform .2s}#nav button.on .i{transform:translateY(-1px) scale(1.08)}
 @media(max-width:360px){h1{font-size:28px}.stat .n{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -168,6 +169,8 @@ const SEG={fol:[['new','Neue Follower'],['all','Alle Follower']],unf:[['lost','E
 const TT={dash:'Dein Netzwerk im Überblick',fol:'Deine Follower',unf:'Entfolger & unklare Accounts',ana:'Deine Follow-back-Analyse',set:'Dein Profil. Deine Daten.'};
 const SUB={dash:'Wen du erreichst. Wer bleibt. Was sich verändert.',fol:'Alle Verbindungen an einem Ort.',unf:'Veränderungen nachvollziehen – ohne voreilige Schlüsse.',ana:'Ein genauer Blick auf deine gegenseitigen Verbindungen.',set:'Alles bleibt lokal – und unter deiner Kontrolle.'};
 const NAV=[['dash','dash','Dashboard'],['fol','users','Follower'],['unf','uminus','Entfolger'],['ana','chart','Analyse'],['set','gear','Einstellungen']];
+const TABS=['dash','fol','unf','ana','set'];
+const fx=(k,sel)=>{const a=$(sel||'#app');if(!a)return;a.style.animation='none';void a.offsetWidth;a.style.animation=k+' .3s cubic-bezier(.2,.8,.2,1)'};
 const CMP={name:(x,y)=>x.u.localeCompare(y.u),nameD:(x,y)=>y.u.localeCompare(x.u),dateD:(x,y)=>(y.t||0)-(x.t||0),dateA:(x,y)=>(x.t||1e15)-(y.t||1e15),status:(x,y)=>(y.r==='u')-(x.r==='u')||x.u.localeCompare(y.u)};
 function view(L){const t=S.tab,s=S.sub[t],c=L.c,ch=(a,l)=>a.map(e=>({u:e.u,t:c.createdAt,r:e.r,ch:1,lost:l})),pl=a=>a.map(e=>({u:e.u,t:e.t?e.t*1000:0}));
  if(t==='fol')return s==='new'?{ch:1,items:ch(L.d.nf)}:{items:pl(c.followers)};
@@ -325,9 +328,9 @@ function demo(){const mk=(f,g,b,at)=>({id:at,createdAt:at,demo:1,issues:[],follo
 document.addEventListener('click',async e=>{
  if(e.target===M){M.classList.remove('show');return}
  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
- if(a==='tab'){S.tab=t.dataset.t;S.lim=300;S.q='';render();scrollTo(0,0)}
- else if(a==='seg'){S.sub[S.tab]=t.dataset.s;S.lim=300;render()}
- else if(a==='go'){const[x,y]=t.dataset.go.split(':');S.tab=x;S.sub[x]=y;S.q='';S.lim=300;render();scrollTo(0,0)}
+ if(a==='tab'){const d=TABS.indexOf(t.dataset.t)-TABS.indexOf(S.tab);S.tab=t.dataset.t;S.lim=300;S.q='';render();scrollTo(0,0);if(d)fx(d>0?'slr':'sll')}
+ else if(a==='seg'){S.sub[S.tab]=t.dataset.s;S.lim=300;render();fx('fde','#list');const sg=$('.seg .on');sg&&sg.scrollIntoView&&sg.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+ else if(a==='go'){const[x,y]=t.dataset.go.split(':'),d=TABS.indexOf(x)-TABS.indexOf(S.tab);S.tab=x;S.sub[x]=y;S.q='';S.lim=300;render();scrollTo(0,0);fx(d>0?'slr':d<0?'sll':'fde')}
  else if(a==='fav'){const u=t.dataset.u,i=S.favs.indexOf(u);i<0?S.favs.push(u):S.favs.splice(i,1);await save();renderList()}
  else if(a==='more'){S.lim+=300;renderList()}
  else if(a==='csv')csv();
@@ -350,14 +353,14 @@ document.addEventListener('change',async e=>{const g=e.target,c=g.dataset&&g.dat
 /* Zoom aus, Wischen wechselt die Reiter */
 ['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-(()=>{let sx=0,sy=0,st=0,ok=false;const ORD=['dash','fol','unf','ana','set'];
+(()=>{let sx=0,sy=0,st=0,ok=false;const ORD=TABS;
  document.addEventListener('touchstart',e=>{if(e.touches.length!==1){ok=false;return}const q=e.touches[0];sx=q.clientX;sy=q.clientY;st=Date.now();
   ok=!M.classList.contains('show')&&sx>28&&sx<innerWidth-28&&!e.target.closest('.seg,select,input,textarea')},{passive:true});
  document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const q=e.changedTouches[0],dx=q.clientX-sx,dy=q.clientY-sy;
   if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-st>700)return;
   const n=ORD.indexOf(S.tab)+(dx<0?1:-1);if(n<0||n>=ORD.length)return;
   S.tab=ORD[n];S.lim=300;S.q='';render();scrollTo(0,0);
-  const a=$('#app');a.style.animation='none';void a.offsetWidth;a.style.animation=(dx<0?'slr':'sll')+' .22s ease'},{passive:true});
+  fx(dx<0?'slr':'sll')},{passive:true});
 })();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.snaps.length)save()});
 (async()=>{try{const t=localStorage.getItem('ft-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}await load();render()})();
