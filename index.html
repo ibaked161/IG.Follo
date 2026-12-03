@@ -103,10 +103,11 @@ const sg=n=>(n>0?'+':n<0?'−':'±')+Math.abs(n);
 
 /* ---------- Speicher (IndexedDB, nur lokal) ---------- */
 let _db;const db=()=>_db||(_db=new Promise((ok,no)=>{try{const r=indexedDB.open('followtracker',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
-const kv=async(m,k,v)=>{const d=await db();return new Promise((ok,no)=>{const st=d.transaction('kv',m==='get'?'readonly':'readwrite').objectStore('kv');const q=m==='get'?st.get(k):st.put(v,k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
+const kv1=async(m,k,v)=>{const d=await db();return new Promise((ok,no)=>{const tx=d.transaction('kv',m==='get'?'readonly':'readwrite'),st=tx.objectStore('kv'),q=m==='get'?st.get(k):st.put(v,k);tx.oncomplete=()=>ok(q.result);tx.onerror=tx.onabort=()=>no(tx.error||new Error('tx'))})};
+const kv=async(m,k,v)=>{try{return await kv1(m,k,v)}catch(e){_db=null;return await kv1(m,k,v)}};
 const MK='ft-mirror';
 function mirror(){try{localStorage.setItem(MK,JSON.stringify({snaps:S.snaps,favs:S.favs}))}catch(e){}}
-async function save(){mirror();try{await kv('put','snaps',S.snaps);await kv('put','favs',S.favs)}catch(e){S.mem=true}}
+async function save(){mirror();try{await kv('put','snaps',S.snaps);await kv('put','favs',S.favs);try{localStorage.setItem('ft-saved',String(Date.now()))}catch(e){}}catch(e){S.mem=true}}
 async function load(){try{S.snaps=(await kv('get','snaps'))||[];S.favs=(await kv('get','favs'))||[]}catch(e){S.mem=true}
  if(!S.snaps.length){try{const m=JSON.parse(localStorage.getItem(MK)||'null');if(m&&Array.isArray(m.snaps)&&m.snaps.length){S.snaps=m.snaps;S.favs=m.favs||[];await save()}}catch(e){}}
  try{if(navigator.storage&&navigator.storage.persist)S.pers=await navigator.storage.persist()}catch(e){}}
@@ -229,7 +230,7 @@ function settings(){return`<h1>Einstellungen</h1>
 <li>In der App „Dateien auswählen“ tippen und die ZIP-Datei wählen (oder die entpackten Dateien followers_1.json und following.json aus „connections“ → „followers_and_following“).</li>
 <li>Für spätere Vergleiche den Export wiederholen und erneut importieren.</li></ol><small>Menünamen können je nach App-Version abweichen.</small></details>
 <details class="card"><summary>Datenschutz: Was wird verarbeitet?</summary><p>Verarbeitet werden nur Benutzernamen und, falls im Export enthalten, Zeitstempel der Follower- und Following-Listen. Alles wird lokal im Speicher dieses Browsers abgelegt und nirgendwohin übertragen. Es gibt kein Instagram-Login, kein Passwort und kein Scraping.</p><p>Profilbilder und die Info „privat/öffentlich“ sind im Export nicht enthalten, daher gibt es dazu keine Filter. Ob jemand entfolgt ist oder sein Konto gelöscht, deaktiviert oder gesperrt hat, lässt sich aus dem Export nicht erkennen: solche Accounts erscheinen als „nicht mehr in Liste“.</p><p>Alle Daten werden bei jedem Import und jeder Änderung automatisch gespeichert, du musst nichts sichern. Füge die App zum Home-Bildschirm hinzu, damit iOS die Daten zuverlässig behält.</p></details>
-<div class="card"><h3>Gespeicherte Daten</h3><p class="mut">${S.snaps.length} Datenstand/-stände, ${S.favs.length} Favoriten<br>Alles wird automatisch gespeichert${S.pers?' · dauerhafter Speicher aktiv':''}. Eine Sicherung ist nur optional, z. B. beim Gerätewechsel.</p><div class="bt"><button class="btn g" data-a="bk">Sicherung exportieren</button><label class="btn g" for="bi">Sicherung laden</label></div></div>
+<div class="card"><h3>Gespeicherte Daten</h3><p class="mut">${S.snaps.length} Datenstand/-stände, ${S.favs.length} Favoriten<br>Alles wird automatisch gespeichert${S.pers?' · dauerhafter Speicher aktiv':''}. Eine Sicherung ist nur optional, z. B. beim Gerätewechsel.<br><small>Modus: ${(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'Home-Bildschirm-App':'Safari-Tab'} · zuletzt gespeichert: ${(()=>{try{const t=+localStorage.getItem('ft-saved');return t?fmt(t,1):'noch nie'}catch(e){return '–'}})()}</small></p><div class="bt"><button class="btn g" data-a="bk">Sicherung exportieren</button><label class="btn g" for="bi">Sicherung laden</label></div></div>
 <div class="card"><h3>Weiteres</h3><div class="bt"><button class="btn g" data-a="theme">Hell/Dunkel wechseln</button><button class="btn g" data-a="demo">Testdaten laden</button><button class="btn d" data-a="del">Alle Daten löschen</button></div></div>`}
 function render(){const t=S.tab,L=lists();let h=S.mem?'<div class="card warn">Speicher nicht verfügbar: Die Daten gehen beim Schließen verloren. Nutze die Sicherung.</div>':'';
  if(t==='set')h+=settings();
@@ -303,6 +304,7 @@ document.addEventListener('change',async e=>{const g=e.target,c=g.dataset&&g.dat
  if(g.id==='fi'){const fs=[...g.files];g.value='';try{const all=[];for(const f of fs){if(/\.zip$/i.test(f.name)||f.type==='application/zip')all.push(...await unzip(f));else all.push({name:f.name,content:await f.text()})}await doImport(all)}catch(x){modal('<h3>Import nicht möglich</h3><p>'+esc(x.message||x)+'</p>'+X)}}
  if(g.id==='bi'){const f=g.files[0];g.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.snaps)||!j.snaps.every(s=>s&&Array.isArray(s.followers)&&Array.isArray(s.following)))throw 0;
   ask('Die Sicherung ersetzt alle vorhandenen Daten. Fortfahren?',async()=>{S.snaps=j.snaps.map(s=>({...s,issues:s.issues||[]}));S.favs=Array.isArray(j.favs)?j.favs:[];await save();S.tab='dash';render();toast('Sicherung geladen')})}catch(x){modal('<h3>Sicherung nicht lesbar</h3><p>Diese Datei ist keine gültige Sicherung des Follow Trackers.</p>'+X)}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.snaps.length)save()});
 (async()=>{try{const t=localStorage.getItem('ft-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}await load();render()})();
 </script>
 </body>
