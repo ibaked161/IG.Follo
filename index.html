@@ -15,6 +15,8 @@
 :root{--bg:#080a0d;--fg:#eceff1;--card:#121519;--sec:#1a1e24;--mfg:#878d93;--bd:#272c31;--acc:#50e5b3;--prif:#01160e;--warn:#e9b35e;--bad:#f97774;--info:#63bfe1;--tx:var(--fg);--mut:var(--mfg);--card2:var(--sec);--acc2:var(--info);color-scheme:dark}
 :root[data-theme=light]{--bg:#f6f8f9;--fg:#12181c;--card:#fff;--sec:#edf1f3;--mfg:#5c666d;--bd:#dbe1e5;--acc:#0b9a6d;--prif:#fff;--warn:#a96a0a;--bad:#d1383a;--info:#1a7fa6;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;overscroll-behavior-x:none;width:100%;max-width:100vw}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'DM Sans',-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h3,.n,.brand{font-family:'Space Grotesk','DM Sans',system-ui,sans-serif}
 h1{font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin:6px 0 8px}
@@ -24,7 +26,7 @@ small,.mut{color:var(--mfg)}small{font-size:13px}
 #top{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 20px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;color:var(--fg)}.brand .i{width:30px;height:30px;color:var(--acc)}
 .ib{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--mfg);padding:0;cursor:pointer;font:inherit}
-.wrap{max-width:640px;margin:0 auto;padding:20px 20px 120px}
+.wrap{max-width:640px;width:100%;margin:0 auto;padding:20px 20px 120px;overflow-x:clip}
 .eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);font-weight:500}.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .sub{color:var(--mfg);margin:0 0 20px}
@@ -45,13 +47,13 @@ small,.mut{color:var(--mfg)}small{font-size:13px}
 .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .bigline{display:flex;align-items:baseline;gap:10px;margin:14px 0 6px}.bigline .n{font-size:40px;font-weight:600;letter-spacing:-.02em}.bigline .p{color:var(--acc);font-size:14px}
 .sw{position:relative;margin-bottom:12px}.sw .i{position:absolute;left:12px;top:12px;color:var(--mfg);width:18px;height:18px;pointer-events:none}
-.search{width:100%;height:44px;padding:0 14px 0 38px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;font-size:15px}
+.search{width:100%;height:44px;padding:0 14px 0 38px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;font-size:16px}
 .search:focus,select:focus{outline:2px solid var(--acc);outline-offset:-1px}
 .seg{display:flex;gap:6px;overflow-x:auto;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--bd);scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
 .seg button{flex:none;appearance:none;border:0;background:transparent;color:var(--fg);padding:8px 12px;border-radius:8px;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
 .seg button.on{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
 .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-select,.chk{height:40px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:0 12px;font:inherit;font-size:14px}
+select,.chk{height:40px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:0 12px;font:inherit;font-size:16px}
 .chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;border:0;background:var(--acc);color:var(--prif);padding:11px 16px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
 .btn .i{width:18px;height:18px}.btn.s{padding:8px 12px;font-size:13px}
