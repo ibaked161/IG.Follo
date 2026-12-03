@@ -2,7 +2,7 @@
 <html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="IG.Follo">
 <meta name="theme-color" content="#080a0d">
@@ -15,7 +15,7 @@
 :root{--bg:#080a0d;--fg:#eceff1;--card:#121519;--sec:#1a1e24;--mfg:#878d93;--bd:#272c31;--acc:#50e5b3;--prif:#01160e;--warn:#e9b35e;--bad:#f97774;--info:#63bfe1;--tx:var(--fg);--mut:var(--mfg);--card2:var(--sec);--acc2:var(--info);color-scheme:dark}
 :root[data-theme=light]{--bg:#f6f8f9;--fg:#12181c;--card:#fff;--sec:#edf1f3;--mfg:#5c666d;--bd:#dbe1e5;--acc:#0b9a6d;--prif:#fff;--warn:#a96a0a;--bad:#d1383a;--info:#1a7fa6;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{overflow-x:hidden;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
+html{touch-action:pan-x pan-y;overflow-x:hidden;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
 body{overflow-x:clip;overscroll-behavior-x:none;width:100%;max-width:100vw}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'DM Sans',-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h3,.n,.brand{font-family:'Space Grotesk','DM Sans',system-ui,sans-serif}
@@ -93,6 +93,7 @@ textarea{width:100%;background:var(--sec);color:var(--fg);border:1px solid var(-
 .leg{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--bd);font-size:14px;color:var(--mfg)}.leg i{width:7px;height:7px;border-radius:50%;flex:none}.leg b{margin-left:auto;color:var(--fg);font-weight:600;font-size:16px}
 .lc{display:block;width:100%;height:auto;margin-top:6px}.dn{display:block;margin:10px auto 14px;width:170px;height:170px}
 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.hd select{height:36px;font-size:16px}
+@keyframes slr{from{opacity:.4;transform:translateX(28px)}to{opacity:1;transform:none}}@keyframes sll{from{opacity:.4;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @media(max-width:360px){h1{font-size:28px}.stat .n{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -346,6 +347,18 @@ document.addEventListener('change',async e=>{const g=e.target,c=g.dataset&&g.dat
  if(g.id==='fi'){const fs=[...g.files];g.value='';try{const all=[];for(const f of fs){if(/\.zip$/i.test(f.name)||f.type==='application/zip')all.push(...await unzip(f));else all.push({name:f.name,content:await f.text()})}await doImport(all)}catch(x){modal('<h3>Import nicht möglich</h3><p>'+esc(x.message||x)+'</p>'+X)}}
  if(g.id==='bi'){const f=g.files[0];g.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.snaps)||!j.snaps.every(s=>s&&Array.isArray(s.followers)&&Array.isArray(s.following)))throw 0;
   ask('Die Sicherung ersetzt alle vorhandenen Daten. Fortfahren?',async()=>{S.snaps=j.snaps.map(s=>({...s,issues:s.issues||[]}));S.favs=Array.isArray(j.favs)?j.favs:[];await save();S.tab='dash';render();toast('Sicherung geladen')})}catch(x){modal('<h3>Sicherung nicht lesbar</h3><p>Diese Datei ist keine gültige Sicherung des IG.Follos.</p>'+X)}}});
+/* Zoom aus, Wischen wechselt die Reiter */
+['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+(()=>{let sx=0,sy=0,st=0,ok=false;const ORD=['dash','fol','unf','ana','set'];
+ document.addEventListener('touchstart',e=>{if(e.touches.length!==1){ok=false;return}const q=e.touches[0];sx=q.clientX;sy=q.clientY;st=Date.now();
+  ok=!M.classList.contains('show')&&sx>28&&sx<innerWidth-28&&!e.target.closest('.seg,select,input,textarea')},{passive:true});
+ document.addEventListener('touchend',e=>{if(!ok)return;ok=false;const q=e.changedTouches[0],dx=q.clientX-sx,dy=q.clientY-sy;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-st>700)return;
+  const n=ORD.indexOf(S.tab)+(dx<0?1:-1);if(n<0||n>=ORD.length)return;
+  S.tab=ORD[n];S.lim=300;S.q='';render();scrollTo(0,0);
+  const a=$('#app');a.style.animation='none';void a.offsetWidth;a.style.animation=(dx<0?'slr':'sll')+' .22s ease'},{passive:true});
+})();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.snaps.length)save()});
 (async()=>{try{const t=localStorage.getItem('ft-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}await load();render()})();
 </script>
