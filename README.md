@@ -1,100 +1,76 @@
 # IG.Follo
-IG.Follo is just a test created with Claude
 
+A private, local-first tracker for your Instagram followers. Import your official Instagram data export, see who started following you, who is no longer on your list, and who doesn't follow you back. Everything runs in your browser. There is no login, no server and no tracking.
 
-Follow Tracker 📊
+**Live app:** https://ibaked161.github.io/IG.Follo/
 
-Ein moderner, browserbasierter Instagram Follow Tracker, mit dem du deine Follower und gefolgten Accounts analysieren kannst.
+> IG.Follo is an independent hobby project. It is not affiliated with, endorsed by, or connected to Instagram or Meta.
 
-Importiere deinen Instagram-Datenexport und finde heraus, wer dir nicht zurückfolgt, wer neu dazugekommen ist und welche Accounts dir nicht mehr folgen.
+## Features
 
-✨ Features
+- **Dashboard** with follower count, following count, new followers, missing followers, a follower trend chart (selectable time range), a follow-back ring and the latest changes.
+- **Follower and Following lists** with search, sorting (name, date), status filter, favorites and CSV export. Your sort choice is remembered per tab.
+- **Change detection** between two imports: new followers, followers no longer on the list, newly followed accounts, accounts you no longer follow.
+- **Follow-back analysis:** mutual follows, accounts that don't follow you back, accounts you don't follow back.
+- **Statistics:** follow-back rate, followers per followed account, growth per month, busiest day, weekday and hour, average follow duration, oldest and newest followers, who followed first.
+- **Import history** with a chart over all your imports.
+- **ZIP import:** select the ZIP file from Instagram directly, no need to unpack it. Unpacked JSON files work too.
+- **Automatic saving** on your device, plus an optional backup file (export and restore).
+- **Dark and light theme**, swipe between tabs, smooth transitions.
+- **Installable** on your phone's home screen as a web app (PWA-style) and works offline after the first load.
 
-* Follower-Tracking: Übersicht über deine Follower und die Accounts, denen du folgst.
-* Entfolger erkennen: Vergleiche mehrere Datenstände, um Veränderungen deiner Follower-Liste zu erkennen.
-* Neue Follower: Erkenne neu hinzugekommene Accounts.
-* Follow-back-Analyse: Sieh, wem du folgst, ohne dass dieser Account dir zurückfolgt.
-* Gegenseitige Follows: Übersicht über Accounts, bei denen ihr euch gegenseitig folgt.
-* Statistiken: Analysiere deine Follow-back-Quote, Follower-Entwicklung und weitere Kennzahlen.
-* Verlauf: Vergleiche deine gespeicherten Datenstände und beobachte deine Entwicklung.
-* Suche und Filter: Durchsuche Accounts, sortiere Listen und markiere Favoriten.
-* CSV-Export: Exportiere ausgewählte Listen zur weiteren Verwendung.
-* Datensicherung: Exportiere und importiere deine gespeicherten Daten.
-* Dark Mode und Light Mode: Wähle zwischen verschiedenen Designs.
-* Mobile Friendly: Optimiert für Smartphones, Tablets und Desktop-Browser.
+## Honest by design
 
-🔒 Datenschutz
+The Instagram export only contains the current lists. It does not say *why* an account is missing. That is why IG.Follo never claims that someone "unfollowed you":
 
-Deine Privatsphäre steht im Mittelpunkt.
+- Accounts that disappeared from your follower list are shown as **"not in list anymore"** and marked **unclear**. The reason can be an unfollow, a deleted, deactivated or blocked account, or an incomplete export.
+- If an export looks incomplete (for example a missing `followers_2.json` or a sudden large change in list size), changes are marked as **unclear**.
+- The first import has nothing to compare with, so no changes are shown until you import a second export.
+- Profile pictures, private/public status and **profile visitors are not part of the export**. IG.Follo cannot show who viewed your profile. Be careful with apps that promise this.
 
-* Kein Instagram-Login erforderlich.
-* Kein Instagram-Passwort erforderlich.
-* Kein Scraping oder automatisierter Zugriff auf Instagram.
-* Deine Instagram-Daten werden lokal in deinem Browser verarbeitet.
-* Es werden keine Follower-Daten an einen externen Server übertragen.
+## How to use
 
-Die App verwendet den offiziellen Instagram-Datenexport. Du behältst die Kontrolle über deine Daten.
+1. **Request your data from Instagram** (menu names may differ by app version):
+   - Instagram app → Profile → Menu → **Accounts Center** (Konto-Center)
+   - Your information and permissions → **Download your information**
+   - Choose your account → **Some of your information** → **Followers and following**
+   - Download to device, date range **All time**, format **JSON** (not HTML)
+   - Submit the request and wait for Instagram's notification (minutes to days).
+2. Open IG.Follo and tap the upload button, then select the **ZIP file** (or `followers_1.json`, further `followers_N.json` files and `following.json`).
+3. Repeat the export and import regularly. From the second import on, IG.Follo shows what changed.
 
-🚀 Installation und Nutzung
+### Add to your iPhone home screen
 
-Option 1: Direkt im Browser
+Open the app in Safari → Share → **Add to Home Screen**. The installed app has its own storage, separate from Safari. Import your data again inside the installed app (or restore a backup file).
 
-1. Lade die Datei index.html herunter.
-2. Öffne sie mit einem modernen Browser.
-3. Importiere deinen Instagram-Datenexport.
-4. Analysiere deine Follower und gefolgten Accounts.
+## Privacy
 
-Option 2: GitHub Pages
+- All data is processed and stored **only on your device** (IndexedDB, with a copy in local storage as a fallback).
+- Only usernames and, if present in the export, timestamps of the follower and following lists are used.
+- No passwords, no Instagram login, no scraping, no analytics, no cookies, no network requests with your data.
+- Clearing website data in your browser, or removing the home screen app, deletes your saved analyses. Use **Settings → Export backup** if you want to keep them.
+- Profile links open Instagram only when you tap them.
 
-Du kannst den Follow Tracker kostenlos über GitHub Pages veröffentlichen.
+**Please never upload your Instagram export to a public repository.** This repository contains only the app itself and fictional demo data.
 
-1. Erstelle ein neues GitHub-Repository.
-2. Lade die Datei index.html in das Repository hoch.
-3. Öffne die Repository-Einstellungen.
-4. Wähle unter Pages die Option zur Veröffentlichung über einen Branch.
-5. Wähle den Branch main und den Ordner /root.
-6. Speichere die Einstellungen.
+## Tech
 
-Nach der Veröffentlichung ist deine App über eine GitHub-Pages-Adresse erreichbar.
+- A single `index.html` file with plain HTML, CSS and JavaScript. No framework, no build step, no external requests.
+- Fonts (DM Sans and Space Grotesk, SIL Open Font License) are embedded in the file.
+- Icon shapes are adapted from [Lucide](https://lucide.dev) (ISC License).
+- The ZIP file is read in the browser using the built-in `DecompressionStream`, so a recent browser is needed (iOS 16.4 or newer).
 
-📥 Instagram-Datenexport
+## Hosting your own copy
 
-Für die Analyse benötigst du deinen Instagram-Datenexport im JSON-Format.
+1. Fork or create a repository and add `index.html` to the root.
+2. Go to **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
+3. Open `https://<your-username>.github.io/<repository>/`.
 
-1. Öffne Instagram und gehe in das Konten-Center.
-2. Wähle „Deine Informationen und Berechtigungen“.
-3. Öffne „Deine Informationen herunterladen“.
-4. Wähle die Daten zu „Follower und Gefolgte“.
-5. Wähle den Zeitraum „Gesamte Zeit“.
-6. Wähle als Format JSON.
-7. Lade den fertigen Export herunter.
+GitHub Pages on a free account requires a public repository. Your Instagram data stays on your own device either way.
 
-Du kannst die ZIP-Datei direkt in der App importieren. Alternativ kannst du die entpackten Dateien followers_1.json und following.json auswählen.
+## Limitations
 
-Bei größeren Follower-Listen können mehrere Dateien wie followers_2.json vorhanden sein. Diese sollten ebenfalls importiert werden.
-
-🛠️ Technologie
-
-* HTML5
-* CSS3
-* JavaScript
-* IndexedDB
-* LocalStorage
-* SVG
-
-Die Anwendung benötigt keinen eigenen Backend-Server und kann als statische Website betrieben werden.
-
-⚠️ Hinweise
-
-* Beim ersten Import wird ein Ausgangspunkt gespeichert. Veränderungen können erst beim nächsten Import erkannt werden.
-* Die App kann nicht feststellen, ob ein Account dich tatsächlich entfolgt hat oder ob er gelöscht, deaktiviert oder gesperrt wurde.
-* Bei unvollständigen Instagram-Exporten können die Ergebnisse ungenau sein.
-* Die gespeicherten Daten sind an den jeweiligen Browser und das verwendete Gerät gebunden. Erstelle bei Bedarf eine Sicherung.
-
-📄 Lizenz
-
-Die Lizenz dieses Projekts ist noch nicht festgelegt.
-
-⸻
-
-Follow Tracker – Behalte den Überblick über deine Instagram-Follower.
+- No profile pictures, private/public status, or profile visitors (not in the export).
+- Time statistics use the timestamps from the export and your device's time zone. They only count accounts that are still in your lists.
+- Data between devices or browsers is not synced. Use the backup file to move your data.
+- The structure of Instagram's export can change at any time and may require an update of the importer.
