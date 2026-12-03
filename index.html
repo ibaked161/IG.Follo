@@ -122,10 +122,10 @@ function item(i){if(!i||typeof i!=='object')return null;const l=Array.isArray(i.
 function dedupe(a){const m=new Map();a.forEach(e=>m.has(e.u)||m.set(e.u,e));return[[...m.values()],a.length-m.size]}
 function parseExport(files){
  if(!files.length)throw new Error('Es wurden keine Dateien ausgewählt.');
- const notes=[],issues=[];const F=[],G=[],parts=[];let hf=0,hg=0,sk=0;
+ const notes=[],issues=[],fl=[];const F=[],G=[],parts=[];let hf=0,hg=0,sk=0;
  for(const f of files){const c=classify(f.name);if(!c){notes.push('Datei „'+f.name+'“ ignoriert (nicht relevant).');continue}
   let j;try{j=JSON.parse(f.content)}catch(e){throw new Error('Die Datei „'+f.name+'“ ist keine gültige JSON-Datei.')}
-  for(const i of items(j,f.name)){const e=item(i);if(e)(c.k==='f'?F:G).push(e);else sk++}
+  const arr=items(j,f.name);fl.push({name:f.name,k:c.k,n:arr.length});for(const i of arr){const e=item(i);if(e)(c.k==='f'?F:G).push(e);else sk++}
   if(c.k==='f'){hf=1;parts.push(c.n)}else hg=1}
  if(!hf)throw new Error('Keine Follower-Datei gefunden (erwartet: followers_1.json oder followers.json).');
  if(!hg)throw new Error('Keine Following-Datei gefunden (erwartet: following.json).');
@@ -134,7 +134,7 @@ function parseExport(files){
  if(sk)issues.push(sk+' Eintrag/Einträge konnten nicht gelesen werden und fehlen in der Auswertung.');
  const[f2,r1]=dedupe(F),[g2,r2]=dedupe(G);if(r1+r2)notes.push((r1+r2)+' doppelte Einträge zusammengeführt.');
  if(!f2.length&&!g2.length)throw new Error('Die Dateien enthalten keine Accounts. Bitte prüfe den Export.');
- return{followers:f2,following:g2,issues,notes}}
+ return{followers:f2,following:g2,issues,notes,files:fl,dup:r1+r2,skipped:sk}}
 
 /* ---------- Vergleich ---------- */
 const jump=(a,b)=>a>=20&&Math.abs(b-a)/a>.3;
@@ -218,6 +218,9 @@ function renderList(){const L=lists(),t=S.tab,el=$('#list');
  el.innerHTML=h}
 function ctl(v){const o=(a,cur)=>a.map(x=>`<option value="${x[0]}"${cur===x[0]?' selected':''}>${x[1]}</option>`).join('');
  return`<div class="ctl"><select data-c="sort">${o([['name','Name A–Z'],['nameD','Name Z–A'],['dateD','Datum neu–alt'],['dateA','Datum alt–neu'],['status','Status']],S.sort)}</select>`+(v.ch?`<select data-c="st">${o([['all','Alle Status'],['ok','Verlässlich'],['u','Unklar']],S.st)}</select>`:'')+`<label><input type="checkbox" data-c="fav"${S.fav?' checked':''}> ★</label><button class="btn s g" data-a="csv">CSV</button></div>`}
+function impInfo(){const c=cur();if(!c)return'';const m=c.meta;
+ if(!m)return`<div class="card"><h3>Importdetails</h3><p class="mut">Für diesen Datenstand sind keine Details gespeichert. Importiere die ZIP erneut, dann siehst du hier, was darin gelesen wurde.</p></div>`;
+ return`<div class="card"><h3>Importdetails</h3>`+m.files.map(f=>kr(esc(f.name.split('/').slice(-2).join('/')),f.n+' Einträge')).join('')+kr('Follower nach Bereinigung',c.followers.length)+kr('Gefolgte nach Bereinigung',c.following.length)+kr('Doppelte entfernt',m.dup||0)+kr('Nicht lesbar',m.skipped||0)+`<small>Die Zahl bei jeder Datei ist das, was Instagram in der Datei geliefert hat.</small></div>`}
 function settings(){return`<h1>Einstellungen</h1>
 <div class="card"><h3>Daten importieren</h3><p class="mut">Wähle die ZIP-Datei des Instagram-Exports direkt aus, oder die entpackten Dateien followers_1.json (ggf. weitere) und following.json gemeinsam.</p><label class="btn" for="fi">Dateien auswählen</label></div>
 <details class="card"><summary>Anleitung: Instagram-Daten herunterladen</summary><ol>
@@ -231,7 +234,7 @@ function settings(){return`<h1>Einstellungen</h1>
 <li>Für spätere Vergleiche den Export wiederholen und erneut importieren.</li></ol><small>Menünamen können je nach App-Version abweichen.</small></details>
 <details class="card"><summary>Datenschutz: Was wird verarbeitet?</summary><p>Verarbeitet werden nur Benutzernamen und, falls im Export enthalten, Zeitstempel der Follower- und Following-Listen. Alles wird lokal im Speicher dieses Browsers abgelegt und nirgendwohin übertragen. Es gibt kein Instagram-Login, kein Passwort und kein Scraping.</p><p>Profilbilder und die Info „privat/öffentlich“ sind im Export nicht enthalten, daher gibt es dazu keine Filter. Ob jemand entfolgt ist oder sein Konto gelöscht, deaktiviert oder gesperrt hat, lässt sich aus dem Export nicht erkennen: solche Accounts erscheinen als „nicht mehr in Liste“.</p><p>Alle Daten werden bei jedem Import und jeder Änderung automatisch gespeichert, du musst nichts sichern. Füge die App zum Home-Bildschirm hinzu, damit iOS die Daten zuverlässig behält.</p></details>
 <div class="card"><h3>Gespeicherte Daten</h3><p class="mut">${S.snaps.length} Datenstand/-stände, ${S.favs.length} Favoriten<br>Alles wird automatisch gespeichert${S.pers?' · dauerhafter Speicher aktiv':''}. Eine Sicherung ist nur optional, z. B. beim Gerätewechsel.<br><small>Modus: ${(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'Home-Bildschirm-App':'Safari-Tab'} · zuletzt gespeichert: ${(()=>{try{const t=+localStorage.getItem('ft-saved');return t?fmt(t,1):'noch nie'}catch(e){return '–'}})()}</small></p><div class="bt"><button class="btn g" data-a="bk">Sicherung exportieren</button><label class="btn g" for="bi">Sicherung laden</label></div></div>
-<div class="card"><h3>Weiteres</h3><div class="bt"><button class="btn g" data-a="theme">Hell/Dunkel wechseln</button><button class="btn g" data-a="demo">Testdaten laden</button><button class="btn d" data-a="del">Alle Daten löschen</button></div></div>`}
+${impInfo()}<div class="card"><h3>Weiteres</h3><div class="bt"><button class="btn g" data-a="theme">Hell/Dunkel wechseln</button><button class="btn g" data-a="demo">Testdaten laden</button><button class="btn d" data-a="del">Alle Daten löschen</button></div></div>`}
 function render(){const t=S.tab,L=lists();let h=S.mem?'<div class="card warn">Speicher nicht verfügbar: Die Daten gehen beim Schließen verloren. Nutze die Sicherung.</div>':'';
  if(t==='set')h+=settings();
  else{h+='<h1>'+TT[t]+'</h1><input class="search" id="q" type="search" placeholder="Benutzername suchen …" autocapitalize="off" autocomplete="off" value="'+esc(S.q)+'">';
@@ -271,7 +274,7 @@ async function unzip(file){
   else if(m!==0)throw new Error('Nicht unterstütztes ZIP-Format in „'+file.name+'“.');
   out.push({name,content:await buf.text()})}
  return out}
-async function doImport(files){try{const r=parseExport(files),n={id:Date.now(),createdAt:Date.now(),followers:r.followers,following:r.following,issues:r.issues},d=compare(cur()||null,n);
+async function doImport(files){try{const r=parseExport(files),n={id:Date.now(),createdAt:Date.now(),followers:r.followers,following:r.following,issues:r.issues,meta:{files:r.files,dup:r.dup,skipped:r.skipped}},d=compare(cur()||null,n);
  S.snaps.push(n);await save();S.tab='dash';S.q='';render();modal(summary(d,r))}catch(e){modal('<h3>Import nicht möglich</h3><p>'+esc(e.message||e)+'</p>'+X)}}
 const F1=['lena.hartmann','tom_baumeister','pixel.pia','nico_codes','sunny.sarah','max.mustermann','kaffee_kai','ella.explores','jonas_fit','mia.makes'],G1=['lena.hartmann','tom_baumeister','nico_codes','berlin.eats','travel.tim','daily.design','kaffee_kai','fitness.fabi'],
 F2=['lena.hartmann','tom_baumeister','nico_codes','sunny.sarah','max.mustermann','kaffee_kai','ella.explores','jonas_fit','mia.makes','new.neele','hallo.hannes'],G2=['lena.hartmann','tom_baumeister','nico_codes','berlin.eats','daily.design','kaffee_kai','pixel.pia','fitness.fabi','neu.nora'];
