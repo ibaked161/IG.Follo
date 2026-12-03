@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Follow Tracker">
+<meta name="theme-color" content="#0b0d12">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Follow Tracker</title>
+<style>
+:root{--bg:#0b0d12;--card:#151922;--card2:#1d2230;--tx:#eef1f7;--mut:#8b93a7;--acc:#2dd4bf;--acc2:#a78bfa;--warn:#fbbf24;--bad:#fb7185;--bd:#262c3b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme=light]{--bg:#f4f6fb;--card:#fff;--card2:#eef1f8;--tx:#141824;--mut:#5d667a;--acc:#0d9488;--acc2:#7c3aed;--warn:#b45309;--bad:#e11d48;--bd:#dde2ee;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+h1{font-size:26px;margin:8px 0 14px;letter-spacing:-.5px}h3{margin:0 0 8px}
+.wrap{max-width:560px;margin:0 auto;padding:12px 16px 120px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;margin:0 0 12px;animation:in .3s ease both}
+.card.info{border-color:var(--acc)}.card.warn{border-color:var(--warn);color:var(--warn)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.stat{all:unset;box-sizing:border-box;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;animation:in .3s ease both}
+.stat span{font-size:30px;font-weight:700;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small,.mut,small{color:var(--mut)}
+.search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;margin-bottom:12px}
+.seg{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.seg button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--mut);font-size:14px}
+.seg button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06130f;border-color:transparent;font-weight:600}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+select,.btn{border-radius:12px;border:1px solid var(--bd);background:var(--card2);color:var(--tx);padding:9px 12px;font-size:14px}
+.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06130f;border:0;font-weight:600;text-decoration:none;display:inline-block;text-align:center;cursor:pointer}
+.btn.s{padding:7px 12px;font-size:13px}.btn.g{background:var(--card2);color:var(--tx);border:1px solid var(--bd)}.btn.d{background:var(--bad);color:#fff}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 12px;margin-bottom:8px;animation:in .25s ease both}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#06130f;background:linear-gradient(135deg,var(--acc),var(--acc2));flex:none}
+.rm{flex:1;min-width:0}.rm b{display:block;overflow:hidden;text-overflow:ellipsis}
+.ic{background:none;border:0;font-size:22px;color:var(--mut);padding:4px}.ic.on{color:var(--warn)}
+.bd{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;background:var(--card2);margin-left:4px}.bd.w{color:var(--warn);border:1px solid var(--warn)}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+#nav button{flex:1;background:none;border:0;color:var(--mut);padding:8px 0 6px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#nav button i{font-style:normal;font-size:20px}#nav button.on{color:var(--acc)}
+#modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:9;padding:16px}
+#modal.show{display:flex}
+#modal>div{background:var(--card);border-radius:20px;padding:18px;max-width:520px;width:100%;max-height:85vh;overflow:auto;margin-bottom:env(safe-area-inset-bottom,0px)}
+textarea{width:100%;background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px;font:13px monospace}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:600}ol{padding-left:20px}
+.bt{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.cnt{color:var(--mut);font-size:13px;margin:0 0 8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--card2);color:var(--tx);padding:10px 16px;border-radius:12px;z-index:10;border:1px solid var(--bd)}
+.ax{fill:var(--mut);font-size:10px}.lg{font-size:12px;color:var(--mut)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* modern */
+:root{--sh:0 10px 30px #0006}
+:root[data-theme=light]{--sh:0 8px 26px #1e293b14}
+body{-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 15% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),radial-gradient(55% 40% at 95% 5%,color-mix(in srgb,var(--acc2) 20%,transparent),transparent 70%)}
+h1{font-size:34px;font-weight:800;letter-spacing:-1px;margin:10px 0 16px;background:linear-gradient(135deg,var(--tx),color-mix(in srgb,var(--acc) 70%,var(--tx)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card,.row,.stat,.search{box-shadow:var(--sh);transition:transform .15s ease}
+.card{border-radius:24px;padding:16px 18px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.row{border-radius:20px;padding:12px 14px;background:color-mix(in srgb,var(--card) 82%,transparent)}
+.row:active,.stat:active{transform:scale(.98)}
+.stat{position:relative;overflow:hidden;border-radius:24px;padding:18px}
+.stat::after{content:'';position:absolute;right:-24px;top:-24px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,var(--acc),transparent 70%);opacity:.22}
+.stat:nth-child(even)::after{background:radial-gradient(circle,var(--acc2),transparent 70%)}
+.stat span{font-size:36px;font-weight:800;letter-spacing:-1.5px}
+.stat small{font-size:13px}
+.grid .stat:last-child:nth-child(odd){grid-column:span 2}
+.av{width:46px;height:46px;font-size:18px;box-shadow:0 0 0 2px var(--card),0 0 0 4px #ffffff22}
+.search{border-radius:18px;padding:15px 18px}
+.search:focus{outline:2px solid var(--acc);outline-offset:0}
+.seg{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px;gap:2px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{border:0;background:transparent;padding:9px 16px;transition:.2s}
+.seg button.on{box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 40%,transparent)}
+.btn{border-radius:16px;padding:13px 20px;font-size:15px;box-shadow:0 8px 20px color-mix(in srgb,var(--acc) 30%,transparent);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.g,.btn.d{box-shadow:none}
+.btn.s{border-radius:999px;padding:8px 15px;font-size:13px;box-shadow:none}
+.ctl select{border-radius:999px;padding:9px 14px}
+#nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:540px;margin:0 auto;padding:6px;gap:2px;border:1px solid var(--bd);border-radius:28px;background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--sh)}
+#nav button{border-radius:22px;transition:.2s}
+#nav button.on{background:color-mix(in srgb,var(--acc) 15%,transparent)}
+.wrap{padding-bottom:130px}
+#modal{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#modal>div{border-radius:28px;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.hero{border-radius:28px;padding:22px;margin-bottom:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 26%,var(--card)),color-mix(in srgb,var(--acc2) 26%,var(--card)));border:1px solid var(--bd);box-shadow:var(--sh);animation:in .4s both}
+.hero .big{font-size:56px;font-weight:800;letter-spacing:-2px;line-height:1.05;margin:4px 0}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.chip.pos{background:#22c55e26;color:#4ade80}.chip.neg{background:#fb718526;color:var(--bad)}
+:root[data-theme=light] .chip.pos{color:#15803d}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav id="nav"></nav>
+<div id="modal"><div></div></div>
+<input type="file" id="fi" multiple accept=".json,.zip,application/json,application/zip" style="display:none">
+<input type="file" id="bi" accept=".json,application/json" style="display:none">
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={snaps:[],favs:[],tab:'dash',sub:{fol:'new',unf:'lost',ana:'nfb',set:''},q:'',sort:'name',fav:false,st:'all',lim:300,mem:false};
+const fmt=(ms,t)=>new Date(ms).toLocaleString('de-DE',t?{dateStyle:'short',timeStyle:'short'}:{dateStyle:'medium'});
+const sg=n=>(n>0?'+':n<0?'−':'±')+Math.abs(n);
+
+/* ---------- Speicher (IndexedDB, nur lokal) ---------- */
+let _db;const db=()=>_db||(_db=new Promise((ok,no)=>{try{const r=indexedDB.open('followtracker',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+const kv=async(m,k,v)=>{const d=await db();return new Promise((ok,no)=>{const st=d.transaction('kv',m==='get'?'readonly':'readwrite').objectStore('kv');const q=m==='get'?st.get(k):st.put(v,k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
+const MK='ft-mirror';
+function mirror(){try{localStorage.setItem(MK,JSON.stringify({snaps:S.snaps,favs:S.favs}))}catch(e){}}
+async function save(){mirror();try{await kv('put','snaps',S.snaps);await kv('put','favs',S.favs)}catch(e){S.mem=true}}
+async function load(){try{S.snaps=(await kv('get','snaps'))||[];S.favs=(await kv('get','favs'))||[]}catch(e){S.mem=true}
+ if(!S.snaps.length){try{const m=JSON.parse(localStorage.getItem(MK)||'null');if(m&&Array.isArray(m.snaps)&&m.snaps.length){S.snaps=m.snaps;S.favs=m.favs||[];await save()}}catch(e){}}
+ try{if(navigator.storage&&navigator.storage.persist)S.pers=await navigator.storage.persist()}catch(e){}}
+
+/* ---------- Parser (Instagram-Export, JSON) ---------- */
+const UN=/^[a-z0-9._]{1,30}$/;
+const nu=r=>{if(typeof r!=='string')return null;const u=r.trim().replace(/^@/,'').toLowerCase();return UN.test(u)?u:null};
+const fromHref=h=>{const m=typeof h==='string'&&h.match(/instagram\.com\/(?:_u\/)?([^/?#]+)/i);return m?m[1]:null};
+function classify(p){const b=(p.split(/[\\/]/).pop()||'').toLowerCase(),m=b.match(/^followers(?:_(\d+))?\.json$/);if(m)return{k:'f',n:m[1]?+m[1]:1};return b==='following.json'?{k:'g'}:null}
+function items(j,f){if(Array.isArray(j))return j;if(j&&typeof j==='object'){const k=Object.keys(j).find(k=>k.startsWith('relationships_')&&Array.isArray(j[k]));if(k)return j[k]}throw new Error('Die Datei „'+f+'“ hat ein unbekanntes Format. Bitte exportiere die Daten als JSON.')}
+function item(i){if(!i||typeof i!=='object')return null;const l=Array.isArray(i.string_list_data)&&i.string_list_data[0]&&typeof i.string_list_data[0]==='object'?i.string_list_data[0]:{};const u=nu(l.value)||nu(i.title)||nu(fromHref(l.href));return u?{u,t:typeof l.timestamp==='number'?l.timestamp:undefined}:null}
+function dedupe(a){const m=new Map();a.forEach(e=>m.has(e.u)||m.set(e.u,e));return[[...m.values()],a.length-m.size]}
+function parseExport(files){
+ if(!files.length)throw new Error('Es wurden keine Dateien ausgewählt.');
+ const notes=[],issues=[];const F=[],G=[],parts=[];let hf=0,hg=0,sk=0;
+ for(const f of files){const c=classify(f.name);if(!c){notes.push('Datei „'+f.name+'“ ignoriert (nicht relevant).');continue}
+  let j;try{j=JSON.parse(f.content)}catch(e){throw new Error('Die Datei „'+f.name+'“ ist keine gültige JSON-Datei.')}
+  for(const i of items(j,f.name)){const e=item(i);if(e)(c.k==='f'?F:G).push(e);else sk++}
+  if(c.k==='f'){hf=1;parts.push(c.n)}else hg=1}
+ if(!hf)throw new Error('Keine Follower-Datei gefunden (erwartet: followers_1.json oder followers.json).');
+ if(!hg)throw new Error('Keine Following-Datei gefunden (erwartet: following.json).');
+ const miss=[];for(let i=1;i<=Math.max(...parts);i++)if(!parts.includes(i))miss.push('followers_'+i+'.json');
+ if(miss.length)issues.push('Follower-Teildatei(en) fehlen: '+miss.join(', ')+'. Die Follower-Liste ist unvollständig.');
+ if(sk)issues.push(sk+' Eintrag/Einträge konnten nicht gelesen werden und fehlen in der Auswertung.');
+ const[f2,r1]=dedupe(F),[g2,r2]=dedupe(G);if(r1+r2)notes.push((r1+r2)+' doppelte Einträge zusammengeführt.');
+ if(!f2.length&&!g2.length)throw new Error('Die Dateien enthalten keine Accounts. Bitte prüfe den Export.');
+ return{followers:f2,following:g2,issues,notes}}
+
+/* ---------- Vergleich ---------- */
+const jump=(a,b)=>a>=20&&Math.abs(b-a)/a>.3;
+const sub=(a,b,r)=>{const x=new Set(b.map(e=>e.u));return a.filter(e=>!x.has(e.u)).map(e=>({u:e.u,t:e.t,r})).sort((p,q)=>p.u.localeCompare(q.u))};
+function compare(p,n){
+ if(!p)return{base:1,nf:[],lf:[],ng:[],lg:[],notes:['Erster Import: Es gibt noch keinen Vergleichsstand. Änderungen werden ab dem nächsten Import angezeigt.']};
+ const notes=[],bu=p.issues.length>0||n.issues.length>0;
+ if(bu)notes.push('Mindestens einer der Datenstände wirkt unvollständig. Die Änderungen sind nicht als gesichert zu betrachten.');
+ const fj=jump(p.followers.length,n.followers.length),gj=jump(p.following.length,n.following.length);
+ if(fj)notes.push('Die Follower-Zahl hat sich ungewöhnlich stark verändert. Prüfe, ob der Export vollständig ist.');
+ if(gj)notes.push('Die Zahl der abonnierten Accounts hat sich ungewöhnlich stark verändert. Prüfe, ob der Export vollständig ist.');
+ const fr=bu||fj?'u':'ok',gr=bu||gj?'u':'ok';
+ return{base:0,nf:sub(n.followers,p.followers,fr),lf:sub(p.followers,n.followers,fr),ng:sub(n.following,p.following,gr),lg:sub(p.following,n.following,gr),notes}}
+const cur=()=>S.snaps[S.snaps.length-1],prv=()=>S.snaps[S.snaps.length-2]||null;
+function lists(){const c=cur();if(!c)return null;const fs=new Set(c.followers.map(e=>e.u)),gs=new Set(c.following.map(e=>e.u));return{c,d:compare(prv(),c),mut:c.following.filter(e=>fs.has(e.u)),nfb:c.following.filter(e=>!fs.has(e.u)),idf:c.followers.filter(e=>!gs.has(e.u))}}
+
+/* ---------- Ansichten ---------- */
+const SEG={fol:[['new','Neue Follower'],['all','Alle Follower']],unf:[['lost','Entfolger'],['ng','Neu gefolgt'],['lg','Nicht mehr gefolgt']],ana:[['nfb','Folgt mir nicht zurück'],['idf','Ich folge nicht zurück'],['mut','Gegenseitig'],['stats','Statistiken'],['hist','Verlauf']]};
+const TT={dash:'Übersicht',fol:'Follower',unf:'Entfolger',ana:'Analyse'};
+const NAV=[['dash','🏠','Dashboard'],['fol','👥','Follower'],['unf','👋','Entfolger'],['ana','📈','Analyse'],['set','⚙️','Einstellungen']];
+const CMP={name:(x,y)=>x.u.localeCompare(y.u),nameD:(x,y)=>y.u.localeCompare(x.u),dateD:(x,y)=>(y.t||0)-(x.t||0),dateA:(x,y)=>(x.t||1e15)-(y.t||1e15),status:(x,y)=>(y.r==='u')-(x.r==='u')||x.u.localeCompare(y.u)};
+function view(L){const t=S.tab,s=S.sub[t],c=L.c,ch=(a,l)=>a.map(e=>({u:e.u,t:c.createdAt,r:e.r,ch:1,lost:l})),pl=a=>a.map(e=>({u:e.u,t:e.t?e.t*1000:0}));
+ if(t==='fol')return s==='new'?{ch:1,items:ch(L.d.nf)}:{items:pl(c.followers)};
+ if(t==='unf')return{ch:1,items:ch(s==='lost'?L.d.lf:s==='ng'?L.d.ng:L.d.lg,s==='lost')};
+ return{items:pl(L[s])}}
+function apply(a,ch){return a.filter(e=>(!S.q||e.u.includes(S.q))&&(!S.fav||S.favs.includes(e.u))&&(!ch||S.st==='all'||e.r===S.st)).sort(CMP[S.sort])}
+const sl=e=>e.sub?esc(e.sub.join(' · ')):(e.t?(e.ch?'Erkannt am ':'Seit ')+fmt(e.t):'')+(e.lost?' · nicht mehr in Liste (entfolgt oder Konto nicht verfügbar)':'')+(e.r==='u'?'<span class="bd w">unklar</span>':'');
+function row(e){const f=S.favs.includes(e.u),u=esc(e.u),hu=[...e.u].reduce((s,ch)=>s+ch.charCodeAt(0)*7,0)%360;return`<div class="row"><div class="av" style="background:linear-gradient(135deg,hsl(${hu} 75% 62%),hsl(${hu+45} 75% 55%))">${u[0].toUpperCase()}</div><div class="rm"><b>@${u}</b><small>${sl(e)}</small></div><button class="ic${f?' on':''}" data-a="fav" data-u="${u}" aria-label="Favorit">${f?'★':'☆'}</button><a class="btn s" href="https://www.instagram.com/${u}/" target="_blank" rel="noopener">Profil</a></div>`}
+const stat=(n,l,go)=>`<button class="stat" data-a="go" data-go="${go}"><span>${n}</span><small>${l}</small></button>`;
+function dash(L){const{c,d}=L,b=d.base;let h=`<div class="hero"><small>Stand ${fmt(c.createdAt,1)} · ${S.snaps.length} Datenstand${S.snaps.length>1?'e':''}</small><div class="big">${c.followers.length}</div><div>Follower${b?'':` <span class="chip ${d.nf.length<d.lf.length?'neg':'pos'}">${sg(d.nf.length-d.lf.length)} seit letztem Import</span>`}</div></div><div class="grid">`+stat(c.following.length,'Ich folge','ana:nfb')+stat(b?'–':d.nf.length,'Neue Follower','fol:new')+stat(b?'–':d.lf.length,'Verlorene Follower','unf:lost')+stat(L.nfb.length,'Folgen mir nicht zurück','ana:nfb')+stat(L.mut.length,'Gegenseitige Follows','ana:mut')+stat(Math.round(100*L.mut.length/(c.following.length||1))+' %','Follow-back-Quote','ana:stats')+stat((c.followers.length/(c.following.length||1)).toFixed(2).replace('.',','),'Follower pro Gefolgtem','ana:stats')+'</div>';
+ d.notes.forEach(n=>h+=`<div class="card ${b?'info':'warn'}">${esc(n)}</div>`);c.issues.forEach(n=>h+=`<div class="card warn">${esc(n)}</div>`);
+ return h+'<label class="btn" for="fi">Neuen Datenstand importieren</label>'}
+function results(L){const{c,d}=L,m=new Map();[...c.followers,...c.following,...d.lf,...d.lg].forEach(e=>{if(e.u.includes(S.q))m.set(e.u,1)});
+ const has=(a,u)=>a.some(e=>e.u===u),tg=u=>[has(c.followers,u)&&'folgt mir',has(c.following,u)&&'ich folge',has(L.mut,u)&&'gegenseitig',has(L.nfb,u)&&'folgt nicht zurück',has(L.idf,u)&&'ich folge nicht zurück',has(d.nf,u)&&'neu',has(d.lf,u)&&'nicht mehr in Liste'].filter(Boolean);
+ const a=[...m.keys()].sort().slice(0,S.lim).map(u=>({u,sub:tg(u)}));return a.length?`<div class="cnt">${m.size} Treffer</div>`+a.map(row).join(''):'<div class="card">Keine Treffer.</div>'}
+function chart(){const s=S.snaps,W=320,H=130,P=26,v=[...s.map(x=>x.followers.length),...s.map(x=>x.following.length)],mn=Math.min(...v),mx=Math.max(...v),rg=mx-mn||1;
+ const X=i=>s.length<2?W/2:P+i*(W-2*P)/(s.length-1),Y=n=>H-P-(n-mn)*(H-2*P)/rg;
+ const ln=(k,c)=>`<polyline points="${s.map((x,i)=>X(i)+','+Y(x[k].length)).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`+s.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[k].length)}" r="3.5" fill="${c}"/>`).join('');
+ return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Verlauf der Follower-Zahlen">${ln('followers','var(--acc)')}${ln('following','var(--acc2)')}<text x="2" y="${Y(mx)+4}" class="ax">${mx}</text><text x="2" y="${Y(mn)+4}" class="ax">${mn}</text></svg>`}
+const DAY=864e5,MN=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],WD=['Mo','Di','Mi','Do','Fr','Sa','So'],WDL=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+const kr=(a,b)=>`<div style='display:flex;justify-content:space-between;gap:10px;padding:3px 0'><span class='mut'>${a}</span><b style='text-align:right'>${b}</b></div>`;
+const scard=(t,b,n)=>`<div class='card'><h3>${t}</h3>${b}${n?`<small>${n}</small>`:''}</div>`;
+const bars=(v,lab,col)=>{const mx=Math.max(1,...v),w=300/v.length,H=90;return`<svg viewBox='0 0 300 ${H+16}' width='100%' role='img'>`+v.map((n,i)=>`<rect x='${i*w+1}' y='${H-n/mx*H}' width='${Math.max(w-2,1)}' height='${n/mx*H}' rx='2' fill='${col}'><title>${n}</title></rect>`).join('')+lab.map((l,i)=>l?`<text x='${i*w+w/2}' y='${H+12}' text-anchor='middle' class='ax'>${l}</text>`:'').join('')+'</svg>'};
+const gb=(a,b,lab)=>{const mx=Math.max(1,...a,...b),w=300/a.length,H=90,r=(n,x,c)=>`<rect x='${x}' y='${H-n/mx*H}' width='${w/2-2}' height='${n/mx*H}' rx='2' fill='${c}'/>`;return`<svg viewBox='0 0 300 ${H+16}' width='100%' role='img'>`+a.map((n,i)=>r(n,i*w+1,'var(--acc)')+r(b[i],i*w+w/2,'var(--acc2)')).join('')+lab.map((l,i)=>`<text x='${i*w+w/2}' y='${H+12}' text-anchor='middle' class='ax'>${l}</text>`).join('')+'</svg>'};
+const dur=d=>d>=365?(d/365).toFixed(1).replace('.',',')+' Jahre':d>=60?Math.round(d/30)+' Monate':Math.round(d)+' Tage';
+function statsHtml(L){
+ const c=L.c,now=Date.now(),pc=(a,b)=>b?Math.round(100*a/b):0,tm=a=>a.filter(e=>e.t).map(e=>({u:e.u,t:e.t*1000})),F=tm(c.followers),G=tm(c.following);
+ let h=scard('Follow-back',kr('Von mir Gefolgte, die mir folgen',pc(L.mut.length,c.following.length)+' % ('+L.mut.length+' von '+c.following.length+')')+kr('Meiner Follower, denen ich folge',pc(L.mut.length,c.followers.length)+' % ('+L.mut.length+' von '+c.followers.length+')')+kr('Follower pro Gefolgtem',(c.followers.length/(c.following.length||1)).toFixed(2).replace('.',','))+kr('Folgen mir nicht zurück',L.nfb.length)+kr('Ich folge nicht zurück',L.idf.length));
+ if(S.snaps.length>1){let nw=0,lo=0,bg=0,bl=0;for(let i=1;i<S.snaps.length;i++){const d=compare(S.snaps[i-1],S.snaps[i]);nw+=d.nf.length;lo+=d.lf.length;bg=Math.max(bg,d.nf.length);bl=Math.max(bl,d.lf.length)}
+  h+=scard('Seit dem ersten Import',kr('Zeitraum',fmt(S.snaps[0].createdAt)+' – '+fmt(c.createdAt))+kr('Neue Follower gesamt','+'+nw)+kr('Nicht mehr in Liste gesamt','−'+lo)+kr('Bilanz',sg(nw-lo))+kr('Größter Zuwachs bei einem Import','+'+bg)+kr('Größter Verlust bei einem Import','−'+bl),'Summe aller Vergleiche zwischen deinen Importen.')}
+ if(!F.length&&!G.length)return h+`<div class='card info'>In diesem Export sind keine Zeitstempel enthalten, daher gibt es keine Zeit-Statistiken.</div>`;
+ const d0=new Date(),ms=[],lab=[];for(let i=11;i>=0;i--){const d=new Date(d0.getFullYear(),d0.getMonth()-i,1);ms.push(d);lab.push(MN[d.getMonth()])}
+ const mi=t=>{const d=new Date(t);return(d.getFullYear()-ms[0].getFullYear())*12+d.getMonth()-ms[0].getMonth()},cnt=a=>{const r=Array(12).fill(0);a.forEach(e=>{const i=mi(e.t);if(i>=0&&i<12)r[i]++});return r};
+ h+=scard('Letzte 12 Monate',`<div class='lg'><span style='color:var(--acc)'>●</span> Neue Follower &nbsp; <span style='color:var(--acc2)'>●</span> Neu gefolgt</div>`+gb(cnt(F),cnt(G),lab),'Zählt nur Accounts, die aktuell noch in deinen Listen stehen.');
+ if(F.length){
+  const hr=Array(24).fill(0),wd=Array(7).fill(0),yr=new Map(),mo=new Map(),dy=new Map();
+  F.forEach(e=>{const d=new Date(e.t);hr[d.getHours()]++;wd[(d.getDay()+6)%7]++;const y=d.getFullYear();yr.set(y,(yr.get(y)||0)+1);const km=y+'-'+d.getMonth();mo.set(km,(mo.get(km)||0)+1);const kd=km+'-'+d.getDate();dy.set(kd,(dy.get(kd)||0)+1)});
+  const top=m=>[...m.entries()].sort((a,b)=>b[1]-a[1])[0],tmo=top(mo),tdy=top(dy),sf=[...F].sort((a,b)=>a.t-b.t),avg=(now-F.reduce((s,e)=>s+e.t,0)/F.length)/DAY,ys=[...yr.keys()].sort(),ph=hr.indexOf(Math.max(...hr));
+  const row3=a=>a.slice(0,3).map(e=>kr('@'+esc(e.u),fmt(e.t))).join('');
+  h+=scard('Follower im Überblick',kr('Letzte 7 Tage dazugekommen',F.filter(e=>now-e.t<7*DAY).length)+kr('Letzte 30 Tage dazugekommen',F.filter(e=>now-e.t<30*DAY).length)+kr('Durchschnittliche Follow-Dauer',dur(avg))+kr('Stärkster Monat',MN[+tmo[0].split('-')[1]]+' '+tmo[0].split('-')[0]+' · '+tmo[1])+kr('Stärkster Tag',(+tdy[0].split('-')[2])+'. '+MN[+tdy[0].split('-')[1]]+' '+tdy[0].split('-')[0]+' · '+tdy[1])+kr('Beliebteste Uhrzeit',ph+':00–'+(ph+1)+':00 Uhr')+kr('Beliebtester Wochentag',WDL[wd.indexOf(Math.max(...wd))]));
+  h+=scard('Uhrzeiten',bars(hr,hr.map((_,i)=>i%6===0?i+'':''),'var(--acc)'),'Wann dir Accounts gefolgt sind (Zeit deines Geräts).')+scard('Wochentage',bars(wd,WD,'var(--acc2)'));
+  if(ys.length>1)h+=scard('Pro Jahr',bars(ys.map(y=>yr.get(y)),ys.map(String),'var(--acc)'));
+  h+=scard('Älteste Follower',row3(sf))+scard('Neueste Follower',row3([...sf].reverse()))}
+ if(G.length){const og=[...G].sort((a,b)=>a.t-b.t);h+=scard('Älteste Gefolgte',og.slice(0,3).map(e=>kr('@'+esc(e.u),fmt(e.t))).join(''))}
+ const fm=new Map(F.map(e=>[e.u,e.t])),gm=new Map(G.map(e=>[e.u,e.t]));let me=0,th=0;L.mut.forEach(e=>{if(fm.has(e.u)&&gm.has(e.u))gm.get(e.u)<fm.get(e.u)?me++:th++});
+ if(me+th)h+=scard('Wer hat zuerst gefolgt?',kr('Ich zuerst',me+' ('+pc(me,me+th)+' %)')+kr('Die anderen zuerst',th+' ('+pc(th,me+th)+' %)'),'Nur bei gegenseitigen Follows.');
+ return h}
+function hist(){const s=S.snaps;let h='<div class="card">'+chart()+'<div class="lg"><span style="color:var(--acc)">●</span> Follower &nbsp; <span style="color:var(--acc2)">●</span> Ich folge</div></div>';
+ for(let i=s.length-1;i>=0;i--){const c=s[i],p=s[i-1],d=p?compare(p,c):0;h+=`<div class="card"><b>${fmt(c.createdAt,1)}</b><br><small>`+(d?`Follower ${sg(c.followers.length-p.followers.length)} (${c.followers.length}) · +${d.nf.length} neu, −${d.lf.length} nicht mehr in Liste<br>Ich folge ${sg(c.following.length-p.following.length)} (${c.following.length}) · +${d.ng.length} / −${d.lg.length}`+(d.notes.length?'<br><span class="bd w">unklar</span> Daten evtl. unvollständig':''):`Erster Datenstand: ${c.followers.length} Follower, ${c.following.length} gefolgt (kein Vergleich)`)+'</small></div>'}
+ return h}
+const empty=()=>'<div class="card info"><h3>Willkommen</h3><p>Importiere deinen Instagram-Datenexport (JSON), um zu starten. Alles bleibt auf diesem Gerät.</p><div class="bt"><label class="btn" for="fi">Daten importieren</label><button class="btn g" data-a="demo">Testdaten laden</button><button class="btn g" data-a="go" data-go="set:">Anleitung</button></div></div>';
+function renderList(){const L=lists(),t=S.tab,el=$('#list');
+ if(!L){el.innerHTML=empty();return}
+ if(t==='dash'){el.innerHTML=S.q?results(L):dash(L);return}
+ if(t==='ana'&&S.sub.ana==='stats'){el.innerHTML=statsHtml(L);return}
+ if(t==='ana'&&S.sub.ana==='hist'){el.innerHTML=hist();return}
+ const v=view(L);let h='';
+ if(v.ch&&L.d.base)h='<div class="card info">Erster Import: Es gibt noch keinen Vergleichsstand. Änderungen werden ab dem nächsten Import angezeigt. Bis dahin werden keine Entfolger angezeigt.</div>';
+ else{const a=apply(v.items,v.ch);if(v.ch)L.d.notes.forEach(n=>h+=`<div class="card warn">${esc(n)}</div>`);
+  h+=a.length?`<div class="cnt">${a.length} Accounts</div>`+a.slice(0,S.lim).map(row).join('')+(a.length>S.lim?'<button class="btn g" data-a="more">Mehr anzeigen</button>':''):'<div class="card">Keine Einträge.</div>'}
+ el.innerHTML=h}
+function ctl(v){const o=(a,cur)=>a.map(x=>`<option value="${x[0]}"${cur===x[0]?' selected':''}>${x[1]}</option>`).join('');
+ return`<div class="ctl"><select data-c="sort">${o([['name','Name A–Z'],['nameD','Name Z–A'],['dateD','Datum neu–alt'],['dateA','Datum alt–neu'],['status','Status']],S.sort)}</select>`+(v.ch?`<select data-c="st">${o([['all','Alle Status'],['ok','Verlässlich'],['u','Unklar']],S.st)}</select>`:'')+`<label><input type="checkbox" data-c="fav"${S.fav?' checked':''}> ★</label><button class="btn s g" data-a="csv">CSV</button></div>`}
+function settings(){return`<h1>Einstellungen</h1>
+<div class="card"><h3>Daten importieren</h3><p class="mut">Wähle die ZIP-Datei des Instagram-Exports direkt aus, oder die entpackten Dateien followers_1.json (ggf. weitere) und following.json gemeinsam.</p><label class="btn" for="fi">Dateien auswählen</label></div>
+<details class="card"><summary>Anleitung: Instagram-Daten herunterladen</summary><ol>
+<li>Instagram-App öffnen → Profil → Menü (☰) → „Konto-Center“.</li>
+<li>„Deine Informationen und Berechtigungen“ → „Deine Informationen herunterladen“.</li>
+<li>„Informationen herunterladen oder übertragen“ → Konto wählen → „Bestimmte Arten von Informationen“ → „Follower und Gefolgte“.</li>
+<li>„Auf das Gerät herunterladen“, Zeitraum „Gesamte Zeit“, Format <b>JSON</b> (nicht HTML).</li>
+<li>Anfrage senden. Instagram meldet sich, wenn der Download bereit ist (Minuten bis Tage).</li>
+<li>ZIP-Datei laden. Du kannst sie direkt importieren, entpacken ist nicht nötig.</li>
+<li>In der App „Dateien auswählen“ tippen und die ZIP-Datei wählen (oder die entpackten Dateien followers_1.json und following.json aus „connections“ → „followers_and_following“).</li>
+<li>Für spätere Vergleiche den Export wiederholen und erneut importieren.</li></ol><small>Menünamen können je nach App-Version abweichen.</small></details>
+<details class="card"><summary>Datenschutz: Was wird verarbeitet?</summary><p>Verarbeitet werden nur Benutzernamen und, falls im Export enthalten, Zeitstempel der Follower- und Following-Listen. Alles wird lokal im Speicher dieses Browsers abgelegt und nirgendwohin übertragen. Es gibt kein Instagram-Login, kein Passwort und kein Scraping.</p><p>Profilbilder und die Info „privat/öffentlich“ sind im Export nicht enthalten, daher gibt es dazu keine Filter. Ob jemand entfolgt ist oder sein Konto gelöscht, deaktiviert oder gesperrt hat, lässt sich aus dem Export nicht erkennen: solche Accounts erscheinen als „nicht mehr in Liste“.</p><p>Alle Daten werden bei jedem Import und jeder Änderung automatisch gespeichert, du musst nichts sichern. Füge die App zum Home-Bildschirm hinzu, damit iOS die Daten zuverlässig behält.</p></details>
+<div class="card"><h3>Gespeicherte Daten</h3><p class="mut">${S.snaps.length} Datenstand/-stände, ${S.favs.length} Favoriten<br>Alles wird automatisch gespeichert${S.pers?' · dauerhafter Speicher aktiv':''}. Eine Sicherung ist nur optional, z. B. beim Gerätewechsel.</p><div class="bt"><button class="btn g" data-a="bk">Sicherung exportieren</button><label class="btn g" for="bi">Sicherung laden</label></div></div>
+<div class="card"><h3>Weiteres</h3><div class="bt"><button class="btn g" data-a="theme">Hell/Dunkel wechseln</button><button class="btn g" data-a="demo">Testdaten laden</button><button class="btn d" data-a="del">Alle Daten löschen</button></div></div>`}
+function render(){const t=S.tab,L=lists();let h=S.mem?'<div class="card warn">Speicher nicht verfügbar: Die Daten gehen beim Schließen verloren. Nutze die Sicherung.</div>':'';
+ if(t==='set')h+=settings();
+ else{h+='<h1>'+TT[t]+'</h1><input class="search" id="q" type="search" placeholder="Benutzername suchen …" autocapitalize="off" autocomplete="off" value="'+esc(S.q)+'">';
+  if(SEG[t]&&L){h+='<div class="seg">'+SEG[t].map(x=>`<button data-a="seg" data-s="${x[0]}" class="${S.sub[t]===x[0]?'on':''}">${x[1]}</button>`).join('')+'</div>';if(!(t==='ana'&&(S.sub.ana==='hist'||S.sub.ana==='stats')))h+=ctl(view(L))}
+  h+='<div id="list"></div>'}
+ $('#app').innerHTML=h;$('#nav').innerHTML=NAV.map(n=>`<button data-a="tab" data-t="${n[0]}" class="${t===n[0]?'on':''}"><i>${n[1]}</i>${n[2]}</button>`).join('');if(t!=='set')renderList()}
+
+/* ---------- Dialoge, Export, Import ---------- */
+const M=$('#modal'),X='<div class="bt"><button class="btn g" data-a="close">Schließen</button></div>';
+const modal=h=>{M.firstElementChild.innerHTML=h;M.classList.add('show')};
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2200)}
+let PEND,XP;
+const ask=(t,f)=>{PEND=f;modal('<p>'+t+'</p><div class="bt"><button class="btn d" data-a="ok">Ja</button><button class="btn g" data-a="close">Abbrechen</button></div>')};
+function exp(name,text,mime){XP={name,text,mime};modal('<h3>'+esc(name)+'</h3><p class="mut">Teile die Datei oder kopiere den Text und füge ihn in Notizen oder Dateien ein.</p><textarea id="xt" readonly rows="7"></textarea><div class="bt"><button class="btn" data-a="share">Teilen / Speichern</button><button class="btn g" data-a="copy">Kopieren</button></div>'+X);$('#xt').value=text}
+function csv(){const L=lists();if(!L)return;const v=view(L),a=apply(v.items,v.ch),lab=(SEG[S.tab].find(x=>x[0]===S.sub[S.tab])||[])[1]||'';
+ const rows=[['Benutzername','Liste','Datum','Status','Profil'],...a.map(e=>[e.u,lab,e.t?new Date(e.t).toISOString().slice(0,10):'',e.r==='u'?'unklar':'','https://www.instagram.com/'+e.u+'/'])];
+ exp('follow-tracker-export.csv','\ufeff'+rows.map(r=>r.join(';')).join('\n'),'text/csv')}
+function summary(d,r){let h='<h3>Import abgeschlossen</h3>';
+ h+=d.base?`<p>Erster Datenstand gespeichert (${r.followers.length} Follower, ${r.following.length} gefolgt). Es gibt noch keinen Vergleich: Entfolger werden ab dem nächsten Import erkannt.</p>`:`<p><b>+${d.nf.length}</b> neue Follower<br><b>${d.lf.length}</b> nicht mehr in der Follower-Liste<br><b>+${d.ng.length}</b> neu gefolgt · <b>${d.lg.length}</b> nicht mehr gefolgt</p>`;
+ [...(d.base?[]:d.notes),...r.issues,...r.notes].forEach(n=>h+='<p class="mut">'+esc(n)+'</p>');return h+X}
+async function unzip(file){
+ const rd=async(a,b)=>new DataView(await file.slice(a,b).arrayBuffer());
+ const tail=Math.min(file.size,65557),t=await rd(file.size-tail,file.size);let e=-1;
+ for(let i=tail-22;i>=0;i--)if(t.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('Die ZIP-Datei „'+file.name+'“ ist beschädigt oder kein ZIP.');
+ const n=t.getUint16(e+10,true),size=t.getUint32(e+12,true),off=t.getUint32(e+16,true);
+ if(off===0xffffffff||n===0xffff)throw new Error('Diese ZIP-Datei ist zu groß. Bitte exportiere nur „Follower und Gefolgte“.');
+ const cd=await file.slice(off,off+size).arrayBuffer(),v=new DataView(cd),dec=new TextDecoder(),out=[];let p=0;
+ for(let i=0;i<n;i++){
+  if(v.getUint32(p,true)!==0x02014b50)break;
+  const m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true),name=dec.decode(new Uint8Array(cd,p+46,nl));
+  p+=46+nl+xl+cl;
+  if(!classify(name))continue;
+  const lh=await rd(lo,lo+30),ds=lo+30+lh.getUint16(26,true)+lh.getUint16(28,true);
+  let buf=file.slice(ds,ds+cs);
+  if(m===8){if(typeof DecompressionStream==='undefined')throw new Error('Dein Browser kann ZIP-Dateien nicht entpacken. Bitte entpacke die Datei in der Dateien-App.');buf=await new Response(buf.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob()}
+  else if(m!==0)throw new Error('Nicht unterstütztes ZIP-Format in „'+file.name+'“.');
+  out.push({name,content:await buf.text()})}
+ return out}
+async function doImport(files){try{const r=parseExport(files),n={id:Date.now(),createdAt:Date.now(),followers:r.followers,following:r.following,issues:r.issues},d=compare(cur()||null,n);
+ S.snaps.push(n);await save();S.tab='dash';S.q='';render();modal(summary(d,r))}catch(e){modal('<h3>Import nicht möglich</h3><p>'+esc(e.message||e)+'</p>'+X)}}
+const F1=['lena.hartmann','tom_baumeister','pixel.pia','nico_codes','sunny.sarah','max.mustermann','kaffee_kai','ella.explores','jonas_fit','mia.makes'],G1=['lena.hartmann','tom_baumeister','nico_codes','berlin.eats','travel.tim','daily.design','kaffee_kai','fitness.fabi'],
+F2=['lena.hartmann','tom_baumeister','nico_codes','sunny.sarah','max.mustermann','kaffee_kai','ella.explores','jonas_fit','mia.makes','new.neele','hallo.hannes'],G2=['lena.hartmann','tom_baumeister','nico_codes','berlin.eats','daily.design','kaffee_kai','pixel.pia','fitness.fabi','neu.nora'];
+function demo(){const mk=(f,g,b,at)=>({id:at,createdAt:at,issues:[],followers:f.map((u,i)=>({u,t:b+i*3600})),following:g.map((u,i)=>({u,t:b+i*3600}))}),run=async()=>{const n=Date.now();S.snaps=[mk(F1,G1,1690000000,n-14*864e5),mk(F2,G2,1700000000,n)];S.favs=[];await save();S.tab='dash';S.q='';render();toast('Testdaten geladen')};
+ S.snaps.length?ask('Die Testdaten ersetzen alle vorhandenen Daten. Fortfahren?',run):run()}
+
+/* ---------- Ereignisse ---------- */
+document.addEventListener('click',async e=>{
+ if(e.target===M){M.classList.remove('show');return}
+ const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
+ if(a==='tab'){S.tab=t.dataset.t;S.lim=300;S.q='';render();scrollTo(0,0)}
+ else if(a==='seg'){S.sub[S.tab]=t.dataset.s;S.lim=300;render()}
+ else if(a==='go'){const[x,y]=t.dataset.go.split(':');S.tab=x;S.sub[x]=y;S.q='';S.lim=300;render();scrollTo(0,0)}
+ else if(a==='fav'){const u=t.dataset.u,i=S.favs.indexOf(u);i<0?S.favs.push(u):S.favs.splice(i,1);await save();renderList()}
+ else if(a==='more'){S.lim+=300;renderList()}
+ else if(a==='csv')csv();
+ else if(a==='close')M.classList.remove('show');
+ else if(a==='ok'){M.classList.remove('show');PEND&&PEND()}
+ else if(a==='demo')demo();
+ else if(a==='bk')exp('followtracker-sicherung.json',JSON.stringify({v:1,snaps:S.snaps,favs:S.favs}),'application/json');
+ else if(a==='del')ask('Alle gespeicherten Daten unwiderruflich löschen?',async()=>{S.snaps=[];S.favs=[];await save();render();toast('Alle Daten gelöscht')});
+ else if(a==='theme'){const r=document.documentElement,n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('ft-theme',n)}catch(x){}}
+ else if(a==='copy'){try{await navigator.clipboard.writeText(XP.text);toast('Kopiert')}catch(x){const z=$('#xt');z.select();try{document.execCommand('copy');toast('Kopiert')}catch(y){toast('Bitte Text manuell markieren und kopieren')}}}
+ else if(a==='share'){try{const f=new File([XP.text],XP.name,{type:XP.mime});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(x){if(x.name==='AbortError')return}
+  try{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([XP.text],{type:XP.mime}));l.download=XP.name;l.click()}catch(x){}toast('Falls nichts passiert: Text kopieren')}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value.trim().toLowerCase().replace(/^@/,'');S.lim=300;renderList()}});
+document.addEventListener('change',async e=>{const g=e.target,c=g.dataset&&g.dataset.c;
+ if(c){S[c]=c==='fav'?g.checked:g.value;S.lim=300;renderList();return}
+ if(g.id==='fi'){const fs=[...g.files];g.value='';try{const all=[];for(const f of fs){if(/\.zip$/i.test(f.name)||f.type==='application/zip')all.push(...await unzip(f));else all.push({name:f.name,content:await f.text()})}await doImport(all)}catch(x){modal('<h3>Import nicht möglich</h3><p>'+esc(x.message||x)+'</p>'+X)}}
+ if(g.id==='bi'){const f=g.files[0];g.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.snaps)||!j.snaps.every(s=>s&&Array.isArray(s.followers)&&Array.isArray(s.following)))throw 0;
+  ask('Die Sicherung ersetzt alle vorhandenen Daten. Fortfahren?',async()=>{S.snaps=j.snaps.map(s=>({...s,issues:s.issues||[]}));S.favs=Array.isArray(j.favs)?j.favs:[];await save();S.tab='dash';render();toast('Sicherung geladen')})}catch(x){modal('<h3>Sicherung nicht lesbar</h3><p>Diese Datei ist keine gültige Sicherung des Follow Trackers.</p>'+X)}}});
+(async()=>{try{const t=localStorage.getItem('ft-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}await load();render()})();
+</script>
+</body>
+</html>
